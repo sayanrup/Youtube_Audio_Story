@@ -1,0 +1,30 @@
+# --- Secrets / credentials — NEVER commit these ---
+client_secret.json
+pipeline/client_secret.json
+pipeline/tokens/
+token.json
+
+# --- Python ---
+__pycache__/
+*.pyc
+kokoro_env/
+
+# --- Large binary model weights (download separately, see README) ---
+kokoro_models/
+
+# --- Generated media output (regenerate via the pipeline) ---
+shorts/*.mp4
+voice_test/*.wav
+ep*_images/
+ep*_temp/
+*.mp4
+*.wav
+*.srt
+*.ass
+
+# --- Runtime / episode state ---
+upload_tracker.json
+last_signal_epic_checkpoint.json
+
+# --- Editor / tool config ---
+.claude/
