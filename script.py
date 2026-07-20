@@ -45,7 +45,9 @@ DEFAULT_SPEED     = 0.96
 
 # Narrator voice is randomized per episode, by gender first — user-curated
 # shortlist after auditioning the full Kokoro voice pack (see test_kokoro_voices.py).
-MALE_NARRATION_VOICES = ["am_echo", "am_eric", "am_liam", "am_onyx", "am_puck", "bm_daniel", "bm_lewis"]
+# bm_daniel/bm_lewis removed — user flagged both as too dark/heavy/gritty for a
+# normal engaging narrator read.
+MALE_NARRATION_VOICES = ["am_echo", "am_eric", "am_liam", "am_onyx", "am_puck"]
 FEMALE_NARRATION_VOICES = ["af_heart", "af_jessica", "af_kore", "af_river", "af_sky"]
 
 def get_next_narrator_voice():
@@ -356,11 +358,29 @@ def run_generator(mgr, outline_id, gen_id, enh_id, image_id, seo_id):
         outline_prompt = f"""
 Create a 8-scene survival horror episode outline.
 Genre: {mgr.genre}
-Theme: {mgr.state['theme']}
-Target: 6,000–7,200 words total across all 8 scenes (~40–48 minutes audio).
+
+THEME (this is the user's exact premise — treat it as the spine of the whole outline):
+"{mgr.state['theme']}"
+
+PREMISE FIDELITY — MANDATORY:
+- The outline must be built AROUND the specific premise above, not a generic day-by-day
+  survival diary. If the theme describes a special mechanic or twist — e.g. reincarnation,
+  a time loop, being sent/reborn back before the disaster starts, remembering a previous
+  timeline, foreknowledge of what's coming — that mechanic must actively drive the plot:
+  the protagonist should be shown acting on what they already know (prepping supplies early,
+  avoiding a death they remember, warning someone who doesn't believe them), and scenes should
+  explore where that foreknowledge helps, where it fails or isn't perfect, and what changes
+  because they're acting differently "this time."
+- Do not flatten a distinctive premise into a standard survival memoir. If in doubt, re-read
+  the THEME line and make sure a reader could tell this exact outline apart from a generic
+  one for the same genre.
+- Target: 6,000–7,200 words total across all 8 scenes (~40–48 minutes audio).
 Each scene must average 750–900 words.
 
-NARRATIVE ARC (mandatory):
+NARRATIVE ARC (a shape to adapt, not a script to force verbatim — bend it to fit the THEME
+and its mechanic above; the "core_drive"/"tone"/"stakes_rule" still apply, but the "arc" stages
+should reflect the actual premise, e.g. a foreknowledge premise might arc through
+confidence-in-knowledge → knowledge diverging from reality → adaptation → cost → reckoning):
 {json.dumps(mgr.state['story_rules'])}
 
 SCENE DESIGN RULES:
@@ -368,6 +388,9 @@ SCENE DESIGN RULES:
 - Introduce at least 2 named side characters across the scenes (with gender noted).
 - Scenes 3, 5 must include a permanent loss or worsening condition.
 - Every 2 scenes: open a new curiosity gap before the previous one resolves.
+- Plan for real character development (relationships, decisions that reveal who the protagonist
+  is, at least one meaningful plot twist or reversal) — this arc is as important as the survival
+  stakes, not a backdrop to them.
 
 Return ONLY valid JSON — no markdown fences:
 {{
@@ -459,10 +482,13 @@ LOCATION:
 DAY MARKER:
 {day_marker}
 
-WORLD STATE:
+WORLD STATE (for your own continuity reference only — do NOT recite this back or restate an
+established fact, like a current inventory count or health status, as a reminder line. Only
+mention it if this scene actually changes it or the current action depends on it right now):
 {json.dumps(mgr.state['memory_map'])}
 
 {loss_note}
+{sc_context}
 
 POV — NON-NEGOTIABLE:
 - Written entirely in FIRST PERSON, past tense — "I" throughout, as the protagonist recounting what happened to them.
@@ -487,12 +513,31 @@ CORE STYLE RULES:
   - a new horrifying realization
   - OR a new tradeoff
 
-- Every 20–40 seconds introduce a curiosity gap:
+- Every 20–40 seconds introduce a curiosity gap — but VARY the wording every single time.
+  Never repeat the exact same transition line twice within this scene. Treat "nobody talks
+  about this" as a last-resort option, not a default — do not lean on it. The lines below are
+  flavor/inspiration only, not a script to copy verbatim:
   - “But here’s the problem.”
   - “And this gets worse.”
-  - “Nobody talks about this.”
   - “That sounds manageable until you realize…”
   - “But this creates another issue.”
+
+CHARACTER & PLOT FOCUS — THIS MATTERS AS MUCH AS THE SURVIVAL STAKES:
+- This scene has to do real work on character and plot, not just escalate danger. Show a
+  decision, a relationship beat, a flaw, or a belief of mine that gets tested.
+- If the outline calls for a twist, reveal, or reversal in this scene, land it clearly — don't
+  bury it under atmosphere or a generic danger update.
+- Side character dialogue (if present) should reveal something about them or push the plot
+  forward, not just restate danger I already know about.
+
+PRACTICAL SURVIVAL DETAIL — WHEN I'M STUCK, WAITING, OR SHORT ON A RESOURCE:
+- Describe in plain, conversational terms what I actually did about it and what I used —
+  ordinary found/household materials, explained the way a person would casually tell a friend,
+  not a numbered how-to list and not lab-precise or overly technical.
+  Example level of detail: "I found an empty bottle, stuffed some gauze in the neck, layered in
+  gravel and a bit of charcoal from the fireplace, and let it drip through twice."
+- A few sentences woven naturally into the narration is enough — don't turn it into a
+  standalone instructional aside.
 
 VERY IMPORTANT:
 The horror must come from LOGIC and REALISM.
@@ -582,6 +627,27 @@ POV — NON-NEGOTIABLE:
 - The original is written in FIRST PERSON ("I"). Keep it in first person, past tense, throughout.
 - Never shift to second person ("you") or third person ("he/she/[name]").
 
+STEP 1 — SCAN THE SCENE BELOW FOR THESE SPECIFIC PROBLEMS FIRST (silently — don't print the
+scan, just use it to target your rewrite; only fix what's actually present, don't rewrite
+something that isn't broken):
+1. Repeated stock phrases — the same curiosity-gap line ("nobody talks about this", "but
+   here's the problem", etc.) used more than once in this scene.
+2. A fact restated as a reminder — e.g. mentioning "I only have one bullet" or a health/
+   inventory detail more than once as if reminding the listener, instead of only when it's
+   newly relevant to what's happening right now.
+3. Generic survival-diary drift — passages that could belong to any standard apocalypse
+   story and ignore this story's specific premise or twist.
+4. Missing character/plot development — stretches of pure hazard-escalation with no
+   decision, relationship beat, flaw, or twist/reveal.
+5. Vague survival-tactic detail — a moment where I'm stuck or improvising that stays abstract
+   ("I found a way to filter water") instead of naming the actual found materials and what I
+   did with them, in plain conversational terms.
+6. Generic AI-sounding prose — purple/cinematic wording, cliché horror phrasing, roleplay-style
+   narration.
+
+STEP 2 — REWRITE THE SCENE, FIXING EVERY PROBLEM YOU FOUND IN STEP 1, while keeping every part
+that already works. This is a targeted fix pass, not a full rewrite from scratch.
+
 GOALS:
 - Make it sound human
 - Improve flow and retention
@@ -606,20 +672,18 @@ IMPORTANT:
 - Keep imperial units, USD, and American English idiom — do not convert to metric or British spelling
 - No profanity or graphic gore — keep it advertiser-friendly
 
-REMOVE:
-- cinematic prose
-- fake tension
-- overwritten sensory details
-- repetitive emotional reactions
-- purple prose
-- roleplay-style narration
-
 ADD:
-- stronger transitions
+- stronger transitions, but VARY the phrasing each time — do not default to the same one or
+  two pivot lines repeatedly
 - better escalation
 - mini cliffhangers
 - rhetorical pivots
-- “but here’s the issue” style flow
+
+PRESERVE — DO NOT POLISH THESE AWAY:
+- Any character/relationship beat, decision, or plot twist from the original — keep it, don't
+  flatten it into more generic danger-escalation prose.
+- Any practical survival detail (what I found/used/did to solve a problem) — keep the concrete
+  materials and actions intact; humanize the phrasing but don't vague it out.
 
 Do NOT shorten this. The rewrite must be AT LEAST as long as the original (word count),
 ideally longer if you expand any glossed-over implication. Trimming length is a failure —
@@ -994,8 +1058,15 @@ def get_genre_choice():
     return genres.get(choice, "ZOMBIE OUTBREAK")
 
 
-def get_model_choice(step_name, default_key):
-    """Interactive model selector. Shows full menu, returns model ID string."""
+def get_model_choice(step_name, default_key, auto=False):
+    """Model selector. If auto=True, silently returns the configured MODEL_DEFAULT_*
+    without prompting — pass --pick-models on the command line to get the interactive
+    menu back when you actually want to switch a model for one run."""
+    selected = MODELS[default_key]
+    if auto:
+        print(f"  {step_name}: {selected['name']} (auto default)")
+        return selected["id"]
+
     print(f"\n--- SELECT MODEL FOR: {step_name.upper()} ---")
     for k, v in MODELS.items():
         marker = " [DEFAULT]" if k == default_key else ""
@@ -1007,6 +1078,15 @@ def get_model_choice(step_name, default_key):
 
 
 if __name__ == "__main__":
+    import argparse
+    arg_parser = argparse.ArgumentParser(description="The Last Signal — Epic Episode Generator")
+    arg_parser.add_argument(
+        "--pick-models", action="store_true",
+        help="Show the interactive model-selection menu for each step instead of silently "
+             "using the configured MODEL_DEFAULT_* models."
+    )
+    cli_args = arg_parser.parse_args()
+
     print("=" * 60)
     print("  THE LAST SIGNAL — EPIC EPISODE GENERATOR")
     print("  8 scenes | 6,000–7,200 words | ~40–48 min runtime")
@@ -1026,12 +1106,13 @@ if __name__ == "__main__":
     # Reserve the narrator's voice so no side character can be assigned the same one.
     ASSIGNED_SIDE_VOICES["__NARRATOR__"] = mgr.state["narrator_voice"]
 
-    # Interactive model selection — press Enter to accept the shown default
-    outline_model = get_model_choice("Outline (story architecture)",    MODEL_DEFAULT_OUTLINE)
-    gen_model     = get_model_choice("Script Gen (scene prose)",        MODEL_DEFAULT_SCRIPT)
-    enh_model     = get_model_choice("Enhancement / Humanise",          MODEL_DEFAULT_ENHANCE)
-    image_model   = get_model_choice("Image Prompts (vivid cinematic)", MODEL_DEFAULT_IMAGE)
-    seo_model     = get_model_choice("SEO & Thumbnail (structured JSON)",MODEL_DEFAULT_SEO)
+    # Model selection — auto-uses MODEL_DEFAULT_* silently unless --pick-models is passed.
+    auto_models = not cli_args.pick_models
+    outline_model = get_model_choice("Outline (story architecture)",    MODEL_DEFAULT_OUTLINE, auto=auto_models)
+    gen_model     = get_model_choice("Script Gen (scene prose)",        MODEL_DEFAULT_SCRIPT,  auto=auto_models)
+    enh_model     = get_model_choice("Enhancement / Humanise",          MODEL_DEFAULT_ENHANCE, auto=auto_models)
+    image_model   = get_model_choice("Image Prompts (vivid cinematic)", MODEL_DEFAULT_IMAGE,   auto=auto_models)
+    seo_model     = get_model_choice("SEO & Thumbnail (structured JSON)",MODEL_DEFAULT_SEO,     auto=auto_models)
 
     print("\n" + "=" * 60)
     print("  CONFIRMED MODEL ROUTING")
@@ -1042,6 +1123,7 @@ if __name__ == "__main__":
     print(f"  SEO      : {seo_model.split('/')[-1]}")
     print(f"  Memory   : gpt-4o-mini (fixed)")
     print("=" * 60)
-    input("\nPress Enter to start generation...")
+    if not auto_models:
+        input("\nPress Enter to start generation...")
 
     run_generator(mgr, outline_model, gen_model, enh_model, image_model, seo_model)
