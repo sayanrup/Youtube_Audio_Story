@@ -218,9 +218,11 @@ def chunk_text(text, max_chars=950):
 def strip_meta_commentary(text):
     """
     Remove LLM preamble/postamble lines like 'Scene 01 — expanded, 750 words',
-    plus formatting leaks (markdown emphasis, isolated 'Day N' headers) that
-    occasionally slip through despite the "no markdown/no labels" prompt rules —
-    day markers are metadata for the pipeline, never meant to be spoken aloud.
+    plus formatting leaks (markdown emphasis, isolated 'Day N' headers, stray
+    quote/apostrophe characters) that occasionally slip through despite the
+    "no markdown/no labels/no quotes/no apostrophes" prompt rules — this text
+    goes straight into Kokoro with no other sanitization, so this is the only
+    backstop before it reaches the TTS engine.
     """
     if not text:
         return text
@@ -240,6 +242,9 @@ def strip_meta_commentary(text):
     # Strip markdown emphasis (**bold**, *italic*) that shouldn't be in spoken narration.
     result = re.sub(r'\*{1,3}(.+?)\*{1,3}', r'\1', result, flags=re.DOTALL)
     result = result.replace('*', '')  # catch any unpaired stragglers
+    # Strip any quotation mark or apostrophe (straight or curly) that slipped through —
+    # this is fed straight to Kokoro, so none of these should ever reach it.
+    result = re.sub(r'[\'‘’"“”]', '', result)
     return result
 
 
