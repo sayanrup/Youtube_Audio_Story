@@ -504,17 +504,36 @@ STYLE REFERENCE:
 - NEVER overwrite descriptions
 - NEVER sound poetic or cinematic
 
+PROSE RHYTHM — DEFAULT IS FLOWING, NOT CHOPPY:
+- Default sentence rhythm is natural, comma-linked prose that carries two or more related
+  actions/facts/details in one sentence — NOT a string of short subject-verb sentences
+  ("I got up. I looked around. I froze."). That staccato stacking reads like a checklist,
+  not like someone telling a story.
+- Reserve short, single-clause, full-stop sentences for real emphasis only: a reveal, a sudden
+  realization, a peak-emotion beat, or the instant right before something happens.
+- When you DO drop into a short sentence for emphasis, keep any comma-joined sentence around it
+  to at most two clauses — never stack three or four clauses into one sentence. If a passage
+  feels choppy, fix it by varying the rhythm, not by fusing a pile of short sentences into one
+  long multi-clause sentence — that reads even more mechanical, not less.
+- Don't stack multiple two-clause sentences back to back either — that becomes its own
+  mechanical pattern. Vary sentence length and shape from one sentence to the next.
+- One moment per paragraph — don't cram multiple distinct beats into a single paragraph.
+- Rhetorical questions can express confusion or dread occasionally, but don't stack them near
+  each other — most of the time the flowing narration itself should carry the confusion
+  without needing one.
+
 CORE STYLE RULES:
 - Use simple direct language
-- Short-medium sentences
 - Every paragraph must introduce:
   - a new implication
   - a new survival problem
   - a new horrifying realization
   - OR a new tradeoff
 
-- Every 20–40 seconds introduce a curiosity gap — but VARY the wording every single time.
-  Never repeat the exact same transition line twice within this scene. Treat "nobody talks
+- Every 20–40 seconds introduce a curiosity gap — but VARY the wording every single time, and
+  vary the DELIVERY too: sometimes it's its own short punchy line, but often it should be woven
+  into the middle of a longer flowing sentence instead of always standing alone. Never stack
+  more than one of these pivot lines back to back in the same short rhythm. Treat "nobody talks
   about this" as a last-resort option, not a default — do not lean on it. The lines below are
   flavor/inspiration only, not a script to copy verbatim:
   - “But here’s the problem.”
@@ -538,6 +557,18 @@ PRACTICAL SURVIVAL DETAIL — WHEN I'M STUCK, WAITING, OR SHORT ON A RESOURCE:
   gravel and a bit of charcoal from the fireplace, and let it drip through twice."
 - A few sentences woven naturally into the narration is enough — don't turn it into a
   standalone instructional aside.
+
+EMOTION — SHOW A SENSATION, DON'T NAME THE FEELING:
+- Don't name an emotion outright ("I was scared," "I got angry"). Show it through a physical
+  sensation or action instead, written inline as part of a flowing sentence — not carved out as
+  its own isolated staccato beat.
+  GOOD: "My hands wouldn't stay still long enough to get the cap back on the bottle."
+  BAD: "I was terrified."
+
+MUNDANE TEXTURE — DON'T CUT THIS FOR EFFICIENCY:
+- Include at least one small, non-plot-advancing detail per scene — a failed attempt, an
+  irrelevant observation, food that's too salty, a door that sticks. These are what make it
+  sound like a real memory instead of a tightly plotted script. Don't trim them out for pacing.
 
 VERY IMPORTANT:
 The horror must come from LOGIC and REALISM.
@@ -590,6 +621,16 @@ ABSOLUTE PROHIBITIONS:
 - NO fake AI tension writing
 - NO profanity or strong language
 - NO graphic gore or gratuitous violence description — keep it advertiser-friendly
+- NO explicit foreshadowing lines ("I'd think about that moment a lot in the days that
+  followed") — reads like a trailer voiceover and kills the subtlety
+- NO counting your own reasons out loud ("for three reasons...")
+- NO tidy "not X, but Y" aphorism lines, especially as a closer — sounds too clever/writerly
+- NO overly symmetric parallel sentences ("I did this. They didn't do that.") — too neat to
+  sound spontaneous
+- NO three or more short sentences in a row sharing the same rhythm and length
+- NO repeating the same rhetorical device (a rhetorical question, a parallel construction)
+  twice close together — reads as "applying a technique," not as something organic
+- NO excessive em-dashes — reads robotic. Ellipses are fine, but rare, only for a genuine pause
 
 TARGET LENGTH:
 750–900 words. This is a floor, not a ceiling — do not wrap up early. Keep developing
@@ -644,6 +685,24 @@ something that isn't broken):
    did with them, in plain conversational terms.
 6. Generic AI-sounding prose — purple/cinematic wording, cliché horror phrasing, roleplay-style
    narration.
+7. Choppy rhythm — three or more short, same-length, same-structure sentences stacked in a row
+   ("I got up. I looked around. I froze."). Default rhythm should be flowing, comma-linked
+   sentences carrying two or more related details together; short sentences are for real
+   emphasis only (a reveal, a sudden realization, a peak-emotion beat) — and even then, cap any
+   comma-joined sentence at two clauses, never three or four. Don't fix choppiness by fusing a
+   pile of short sentences into one long multi-clause monster — that's more mechanical, not less.
+8. Named emotion instead of shown sensation — "I was scared/terrified/furious" instead of a
+   physical sensation or action that implies it, folded into a flowing sentence rather than
+   isolated as its own beat.
+9. Missing mundane texture — no small non-plot detail anywhere in the scene (a failed attempt,
+   an irrelevant observation, something trivially annoying). Real recollection has some of these;
+   a scene where every line serves the plot reads as over-engineered.
+10. Writerly tells — an explicit foreshadowing line ("I'd think about that a lot later"), an
+    out-loud rule-of-three count ("for three reasons..."), a tidy "not X, but Y" aphorism
+    (especially as a closer), an overly symmetric parallel sentence, or the same rhetorical
+    device (question, parallel construction) repeated twice close together. Any of these reads
+    as "a technique being applied," not something organic.
+11. Excessive em-dashes, or an ellipsis used somewhere that isn't a genuine pause.
 
 STEP 2 — REWRITE THE SCENE, FIXING EVERY PROBLEM YOU FOUND IN STEP 1, while keeping every part
 that already works. This is a targeted fix pass, not a full rewrite from scratch.
@@ -684,6 +743,8 @@ PRESERVE — DO NOT POLISH THESE AWAY:
   flatten it into more generic danger-escalation prose.
 - Any practical survival detail (what I found/used/did to solve a problem) — keep the concrete
   materials and actions intact; humanize the phrasing but don't vague it out.
+- Any mundane, non-plot texture detail (a failed attempt, a stuck door, an irrelevant
+  observation) — these make it sound like a real memory, don't trim them for pacing.
 
 Do NOT shorten this. The rewrite must be AT LEAST as long as the original (word count),
 ideally longer if you expand any glossed-over implication. Trimming length is a failure —
