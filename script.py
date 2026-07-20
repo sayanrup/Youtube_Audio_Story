@@ -536,7 +536,7 @@ CORE STYLE RULES:
   more than one of these pivot lines back to back in the same short rhythm. Treat "nobody talks
   about this" as a last-resort option, not a default — do not lean on it. The lines below are
   flavor/inspiration only, not a script to copy verbatim:
-  - “But here’s the problem.”
+  - “But here is the problem.”
   - “And this gets worse.”
   - “That sounds manageable until you realize…”
   - “But this creates another issue.”
@@ -562,7 +562,7 @@ EMOTION — SHOW A SENSATION, DON'T NAME THE FEELING:
 - Don't name an emotion outright ("I was scared," "I got angry"). Show it through a physical
   sensation or action instead, written inline as part of a flowing sentence — not carved out as
   its own isolated staccato beat.
-  GOOD: "My hands wouldn't stay still long enough to get the cap back on the bottle."
+  GOOD: "My hands would not stay still long enough to get the cap back on the bottle."
   BAD: "I was terrified."
 
 MUNDANE TEXTURE — DON'T CUT THIS FOR EFFICIENCY:
@@ -575,7 +575,7 @@ The horror must come from LOGIC and REALISM.
 Not dramatic wording.
 
 GOOD:
-“I didn't know gasoline expires in months. Which meant the convoy we were counting on would be useless before the year was out.”
+“I did not know gasoline expires in months. Which meant the convoy we were counting on would be useless before the year was out.”
 
 BAD:
 “The smell of gasoline and decay filled the air as the convoy crawled through darkness.”
@@ -636,13 +636,19 @@ TARGET LENGTH:
 750–900 words. This is a floor, not a ceiling — do not wrap up early. Keep developing
 the scene's implications until you've reached at least 750 words.
 
-OUTPUT:
-Pure narration only.
-No scene headers.
-No screenplay formatting.
-No markdown — never wrap words in ** or * for emphasis.
-No labels — do NOT open with a "Day N" header line; weave the day into the prose itself
-  if it matters (e.g. "By the third day..."), never as a standalone heading.
+OUTPUT — THIS IS A TEXT-TO-SPEECH SCRIPT, NOT A DOCUMENT:
+- Output must be purely the story — nothing else. No scene headers, no screenplay formatting,
+  no notes, no meta commentary, no labels of any kind.
+- No double quotation marks (") anywhere in the text.
+- No apostrophes (') anywhere in the text — this includes contractions. Spell every one out in
+  full instead: "do not" not "don't", "I have" not "I've", "was not" not "wasn't", "it is" not
+  "it's", "that is" not "that's". Avoid possessive constructions that need an apostrophe too —
+  rephrase instead (say "his jacket" or "the jacket he was wearing," not "the man's jacket").
+- No asterisks (*) — never wrap words in ** or * for emphasis.
+- No "Day N" anywhere — not as an opening header, not as a standalone line, not as a bracketed
+  tag, anywhere in the scene. If the day matters, weave it into a sentence the way someone would
+  actually say it out loud ("By the third day, I had not eaten in..."), never as a marker set
+  apart from the prose.
 """
 
         scene_text = mgr.call_llm(
@@ -703,6 +709,10 @@ something that isn't broken):
     device (question, parallel construction) repeated twice close together. Any of these reads
     as "a technique being applied," not something organic.
 11. Excessive em-dashes, or an ellipsis used somewhere that isn't a genuine pause.
+12. Banned punctuation/labels — this script is fed directly into a text-to-speech engine, so
+    any double quotation mark ("), apostrophe ('), or asterisk (*) anywhere in the text must be
+    removed, and so must any literal "Day N" label appearing anywhere (header, standalone line,
+    or bracketed tag).
 
 STEP 2 — REWRITE THE SCENE, FIXING EVERY PROBLEM YOU FOUND IN STEP 1, while keeping every part
 that already works. This is a targeted fix pass, not a full rewrite from scratch.
@@ -745,6 +755,17 @@ PRESERVE — DO NOT POLISH THESE AWAY:
   materials and actions intact; humanize the phrasing but don't vague it out.
 - Any mundane, non-plot texture detail (a failed attempt, a stuck door, an irrelevant
   observation) — these make it sound like a real memory, don't trim them for pacing.
+
+OUTPUT FORMAT — THIS IS A TEXT-TO-SPEECH SCRIPT, NOT A DOCUMENT:
+- Output must be purely the story — nothing else, no notes, no meta commentary, no labels.
+- No double quotation marks (") anywhere, and no apostrophes (') anywhere either — this
+  includes contractions. Spell every contraction out in full: "do not" not "don't", "I have"
+  not "I've", "was not" not "wasn't", "it is" not "it's". Avoid possessive constructions that
+  need an apostrophe too — rephrase instead (say "his jacket," not "the man's jacket").
+- No asterisks (*).
+- No "Day N" anywhere — not as a header, not as a standalone line, not as a bracketed tag. If
+  the day matters, weave it into a sentence a person would actually say out loud, never as a
+  marker set apart from the prose.
 
 Do NOT shorten this. The rewrite must be AT LEAST as long as the original (word count),
 ideally longer if you expand any glossed-over implication. Trimming length is a failure —
